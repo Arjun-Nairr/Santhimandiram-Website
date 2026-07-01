@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages — Santhimandiram</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pkg-hero { padding: 160px 40px 60px; max-width: 1200px; margin: 0 auto; }
+    .pricing-note { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+    .note-inner { background: var(--white); border-radius: var(--r-md); padding: 18px 24px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); }
+    .note-icon { font-size: 18px; }
+    .note-text { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+    .packages-section { padding: 0 40px 100px; max-width: 1200px; margin: 0 auto; }
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pkg-card { background: var(--white); border-radius: var(--r-xl); overflow: hidden; border: 1.5px solid var(--border); transition: box-shadow 0.2s; }
+    .pkg-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+    .pkg-card.featured { border-color: var(--mid-green); }
+    .pkg-header { padding: 24px 28px 20px; background: var(--light-green); border-bottom: 1px solid var(--border); }
+    .pkg-card.featured .pkg-header { background: var(--dark-green); border-bottom-color: var(--dark-green); }
+    .pkg-header-row { display: flex; justify-content: space-between; align-items: center; }
+    .pkg-name { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--text-dark); }
+    .pkg-card.featured .pkg-name { color: var(--white); }
+    .pkg-badge { font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--mid-green); border-radius: var(--r-pill); padding: 3px 10px; }
+    .pkg-duration { font-size: 12px; font-weight: 500; color: var(--text-mid); margin-top: 4px; }
+    .pkg-card.featured .pkg-duration { color: rgba(255,255,255,0.6); }
+    .pkg-body { padding: 24px 28px; }
+    .pkg-suited { font-size: 13px; color: var(--text-mid); margin-bottom: 16px; line-height: 1.5; }
+    .pkg-divider { width: 100%; height: 1px; background: var(--border); margin: 16px 0; }
+    .pkg-includes-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 10px; }
+    .pkg-includes { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 24px; }
+    .pkg-includes li { font-size: 13px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+    .pkg-includes li::before { content: '✓'; color: var(--mid-green); font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .btn-enquire { width: 100%; padding: 13px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: background 0.2s; }
+    .btn-enquire.dark { background: var(--dark-green); color: var(--white); }
+    .btn-enquire.dark:hover { background: var(--mid-green); }
+    .btn-enquire.outline { background: transparent; color: var(--dark-green); border: 1.5px solid var(--dark-green); }
+    .btn-enquire.outline:hover { background: var(--dark-green); color: var(--white); }
+    .nri-bar { max-width: 1200px; margin: 0 auto 0; padding: 0 40px 80px; }
+    .nri-inner { background: var(--white); border-radius: var(--r-xl); padding: 28px 36px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+    .nri-text h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--text-dark); margin-bottom: 4px; }
+    .nri-text p { font-size: 14px; color: var(--text-mid); }
+
+    @media (max-width: 768px) {
+      .pkg-hero { padding: 120px 20px 40px; }
+      .packages-section { padding: 0 20px 60px; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .pkg-cta-outer { padding: 0 16px 60px !important; }
+      .pkg-cta-inner { flex-direction: column !important; gap: 24px; text-align: center; padding: 40px 24px !important; border-radius: 28px !important; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo">Santhimandiram</a>
+  <ul class="navbar-nav">
+    <li><a href="treatments.html">Treatments</a></li>
+    <li><a href="index.html#doctors">Doctors</a></li>
+    <li><a href="packages.html" class="active">Packages</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleNav()">&#9776;</button>
+  <button class="btn-booknow" onclick="openModal()">Talk with us</button>
+</nav>
+
+<div class="pkg-hero">
+  <span class="page-hero-tag">Treatment Packages</span>
+  <h1 class="page-hero-title">Experience Wellness,<br>The Ayurvedic Way</h1>
+  <p class="page-hero-sub">From 1-day sessions to our 7-day Premium Package — all rooted in authentic Ayurvedic practice.</p>
+</div>
+
+
+<section class="packages-section">
+  <div class="pkg-grid">
+
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-header-row"><span class="pkg-name">1 Day Package</span></div>
+        <p class="pkg-duration">Duration: 1 day</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Walk-in and first-time visitors.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Steam Bath</li></ul>
+        <button class="btn-enquire outline" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-header-row"><span class="pkg-name">2 Day Package</span></div>
+        <p class="pkg-duration">Duration: 2 days</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Short wellness visits and introductory stays.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Steam Bath</li><li>Abhyangam + Kizhi</li><li>Shirodhara</li></ul>
+        <button class="btn-enquire outline" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-header-row"><span class="pkg-name">3 Day Package</span></div>
+        <p class="pkg-duration">Duration: 3 days</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Stress relief and deep relaxation.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Steam Bath</li><li>Abhyangam + Kizhi</li><li>Shirodhara</li></ul>
+        <button class="btn-enquire outline" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-header-row"><span class="pkg-name">5 Day Package</span></div>
+        <p class="pkg-duration">Duration: 5 days</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Mild to moderate conditions requiring focused care.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Steam Bath</li><li>Abhyangam + Kizhi</li><li>Shirodhara</li></ul>
+        <button class="btn-enquire outline" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-header-row"><span class="pkg-name">7 Day Package</span></div>
+        <p class="pkg-duration">Duration: 7 days</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Chronic conditions, full detox and deeper healing.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Steam Bath</li><li>Abhyangam + Kizhi</li><li>Shirodhara</li><li>Thalapothichil</li></ul>
+        <button class="btn-enquire dark" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-header">
+        <div class="pkg-header-row">
+          <span class="pkg-name">7 Day Premium</span>
+          <span class="pkg-badge">Most Comprehensive</span>
+        </div>
+        <p class="pkg-duration">Duration: 7 days</p>
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-suited">Best for: Complete mind-body renewal and transformative healing.</p>
+        <div class="pkg-divider"></div>
+        <p class="pkg-includes-label">Includes</p>
+        <ul class="pkg-includes"><li>Abhyangam + Kizhi</li><li>Shirodhara</li><li>Thalapothichil</li><li>Nasyam</li><li>Beauty Treatments</li></ul>
+        <button class="btn-enquire dark" onclick="openModal()">Enquire about this package</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="pkg-cta-outer" style="padding: 0 40px 80px; max-width: 1200px; margin: 0 auto;">
+  <div class="pkg-cta-inner" style="background: var(--dark-green); border-radius: 44px; padding: 60px 72px; display: flex; justify-content: space-between; align-items: center;">
+    <p style="font-family: var(--font-serif); font-size: 42px; font-weight: 400; color: var(--white); line-height: 1.2;">Ready to begin your<br>healing journey?</p>
+    <button class="btn-primary" style="font-size:14px;padding:16px 36px;" onclick="openModal()">Talk with us</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-col-label">Find us</p>
+      <p class="footer-address">Manganam, Kottayam<br>Kerala, India &mdash; 686018</p>
+      <a href="tel:+919048455552" class="footer-link">+91 90484 55552</a>
+      <a href="tel:+917306079847" class="footer-link">+91 73060 79847</a>
+      <a href="mailto:ayurvedahospitalsanthimandiram@gmail.com" class="footer-link">ayurvedahospitalsanthimandiram@gmail.com</a>
+      <span class="footer-hours">Mon &ndash; Sun &middot; 9:00 AM &ndash; 6:00 PM</span>
+    </div>
+    <div>
+      <p class="footer-col-label">Explore</p>
+      <ul class="footer-nav">
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="index.html#doctors">Doctors</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-label">Connect</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Instagram">In</a>
+        <a href="#" class="social-icon" aria-label="Facebook">Fb</a>
+        <a href="#" class="social-icon" aria-label="WhatsApp">Wh</a>
+        <a href="#" class="social-icon" aria-label="YouTube">Yt</a>
+      </div>
+      <div class="footer-cert">
+        <div class="cert-icon">GL</div>
+        <span class="cert-text">Green Leaf Certified Hospital</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 Santhimandiram Ayurvedic Hospital. All rights reserved.</p>
+    <p class="footer-copy">Manganam, Kottayam, Kerala</p>
+  </div>
+</footer>
+
+<div class="overlay" id="bookModal" onclick="closeIfOverlay(event,'bookModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookModal')">&times;</button>
+    <h2 class="modal-title">Get in touch</h2>
+    <p class="modal-sub">Choose how you'd like to reach us.</p>
+    <div class="modal-grid">
+      <div class="modal-option"><div class="opt-icon">💬</div><div class="opt-label">Quick response</div><div class="opt-title">Chat on WhatsApp</div><p class="opt-desc">Reach us directly — we respond promptly and can answer any questions before your visit.</p><button class="btn-wa" onclick="window.open('https://wa.me/+917306079847','_blank')">Message on WhatsApp</button></div>
+      <div class="modal-option"><div class="opt-icon">✉️</div><div class="opt-label">Detailed enquiry</div><div class="opt-title">Send us a message</div><p class="opt-desc">Share your details and we'll get back to you within 24 hours to help plan your visit.</p><button class="btn-nri" onclick="switchToEnquiry()">Send a message</button></div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="enquiryModal" onclick="closeIfOverlay(event,'enquiryModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('enquiryModal')">&times;</button>
+    <h2 class="modal-title">Send us a message</h2>
+    <p class="modal-sub">Send us your details and we'll help plan your visit.</p>
+    <form class="enquiry-form" action="https://formsubmit.co/ajax/dwish543@gmail.com" method="POST" onsubmit="submitForm(event)">
+      <input type="hidden" name="_subject" value="New enquiry — Santhimandiram website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full name</label><input type="text" name="Name" class="form-input" placeholder="Your name" required></div>
+        <div class="form-group"><label class="form-label">Phone number</label><input type="tel" name="Phone" class="form-input" placeholder="+91 90000 00000" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" name="Email" class="form-input" placeholder="your@email.com" required></div>
+        <div class="form-group"><label class="form-label">Preferred time</label><input type="text" name="Preferred time" class="form-input" placeholder="e.g. Weekday mornings"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Treatment interest</label><input type="text" name="Treatment interest" class="form-input" placeholder="e.g. Panchakarma, 7-Day Package..."></div>
+      <div class="form-group"><label class="form-label">Any comments</label><textarea name="Comments" class="form-input" rows="3" placeholder="Anything you'd like us to know..."></textarea></div>
+      <button type="submit" class="btn-submit">Send enquiry</button>
+      <p class="form-status"></p>
+    </form>
+  </div>
+</div>
+<script>
+  function openModal(){ document.getElementById('bookModal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function openEnquiry(){ document.getElementById('enquiryModal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+  function closeIfOverlay(e,id){ if(e.target===document.getElementById(id)) closeModal(id); }
+  function switchToEnquiry(){ closeModal('bookModal'); setTimeout(()=>{ openEnquiry(); },200); }
+  async function submitForm(e){
+    e.preventDefault();
+    const form=e.target, btn=form.querySelector('.btn-submit'), status=form.querySelector('.form-status'), original=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending…';
+    if(status){ status.textContent=''; status.className='form-status'; }
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      if(!res.ok) throw new Error('fail');
+      btn.textContent='Enquiry sent ✓'; btn.style.background='#1e8e3e'; form.reset();
+      if(status){ status.textContent="Thank you — we'll be in touch within 24 hours."; status.className='form-status success'; }
+      setTimeout(()=>{ closeModal('enquiryModal'); btn.disabled=false; btn.textContent=original; btn.style.background=''; if(status){status.textContent='';status.className='form-status';} },2200);
+    }catch(err){
+      btn.disabled=false; btn.textContent=original;
+      if(status){ status.textContent='Something went wrong — please call us or message on WhatsApp.'; status.className='form-status error'; }
+    }
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal('bookModal'); closeModal('enquiryModal'); }});
+  function toggleNav(){ document.querySelector('.navbar-nav').classList.toggle('open'); }
+  document.querySelectorAll('.navbar-nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navbar-nav').classList.remove('open')));
+</script>
+</body>
+</html>

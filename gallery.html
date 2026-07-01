@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Santhimandiram</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .gallery-hero { padding: 160px 40px 60px; max-width: 1200px; margin: 0 auto; }
+    .filter-bar { max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 8px 18px; border-radius: var(--r-pill); border: 1.5px solid var(--border); background: var(--white); color: var(--text-mid); cursor: pointer; transition: all 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--dark-green); color: var(--white); border-color: var(--dark-green); }
+    .gallery-section { padding: 0 40px; max-width: 1200px; margin: 0 auto 80px; }
+    .gallery-section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .gallery-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    /* Hero image + 4 supporting */
+    .campus-grid { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto; gap: 12px; margin-bottom: 48px; }
+    .campus-hero { grid-row: 1/3; border-radius: var(--r-xl); aspect-ratio: 3/4; min-width: 0; max-width: 100%; }
+    .campus-small { border-radius: var(--r-lg); aspect-ratio: 4/3; min-width: 0; max-width: 100%; }
+    /* 4 equal grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 48px; }
+    .grid-item { border-radius: var(--r-lg); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .grid-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(28,51,40,0.3); margin-top: 6px; text-align: center; }
+    /* 3 col grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 48px; }
+    .grid-3-item { border-radius: var(--r-lg); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .video-placeholder { width: 100%; border-radius: var(--r-xl); aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin-bottom: 48px; cursor: pointer; position: relative; overflow: hidden; }
+    .play-btn { width: 64px; height: 64px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
+    .video-caption { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .lazy-note { text-align: center; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); padding: 12px; }
+    .gallery-cta { background: var(--dark-green); border-radius: 44px; padding: 60px 72px; max-width: calc(100% - 80px); margin: 0 auto 0; display: flex; justify-content: space-between; align-items: center; }
+    .gallery-cta-text { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--white); line-height: 1.3; }
+
+    @media (max-width: 768px) {
+      .gallery-hero { padding: 120px 20px 40px; }
+      .filter-bar { padding: 0 20px 32px; }
+      .gallery-section { padding: 0 20px; margin-bottom: 48px; }
+      [data-category="video"] { padding: 0 16px !important; }
+      .campus-grid { grid-template-columns: 1fr; }
+      .campus-hero { grid-row: auto; aspect-ratio: 16/9; border-radius: var(--r-lg); }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .gallery-cta { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; border-radius: 28px; max-width: 100%; }
+      .gallery-cta-text { font-size: 28px; }
+      .gallery-cta-outer { padding: 0 16px 60px !important; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo">Santhimandiram</a>
+  <ul class="navbar-nav">
+    <li><a href="treatments.html">Treatments</a></li>
+    <li><a href="index.html#doctors">Doctors</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleNav()">&#9776;</button>
+  <button class="btn-booknow" onclick="openModal()">Talk with us</button>
+</nav>
+
+<div class="gallery-hero">
+  <span class="page-hero-tag">Gallery</span>
+  <h1 class="page-hero-title">See Santhimandiram<br>for yourself</h1>
+  <p class="page-hero-sub">The environment is part of the healing — explore our campus, rooms, food and patient experiences.</p>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+  <button class="filter-btn" onclick="setFilter(this,'campus')">Campus</button>
+  <button class="filter-btn" onclick="setFilter(this,'rooms')">Treatment rooms</button>
+  <button class="filter-btn" onclick="setFilter(this,'patients')">Patient experiences</button>
+  <button class="filter-btn" onclick="setFilter(this,'food')">Food &amp; diet</button>
+  <button class="filter-btn" onclick="setFilter(this,'video')">Video</button>
+</div>
+
+<div style="padding: 0 40px; max-width: 1200px; margin: 0 auto 48px;" data-category="video">
+  <!-- TO DEVELOPER: Replace .video-placeholder with actual <video> or embed -->
+  <div class="video-placeholder img-ph" style="background: linear-gradient(160deg, #0d2218, #2d4a35);">
+    <div class="play-btn">▶</div>
+    <p class="video-caption">[ Ambient hospital video — replace with real video element ]</p>
+  </div>
+</div>
+
+<section class="gallery-section" data-category="campus">
+  <h2 class="gallery-section-title">Campus &amp; grounds</h2>
+  <!-- TO DEVELOPER: Replace all .img-ph divs with <img src="..." class="campus-hero"> etc. Lazy load with loading="lazy" attribute -->
+  <div class="campus-grid">
+    <div class="campus-hero img-ph">[ Main entrance — wide shot ]</div>
+    <div class="campus-small img-ph">[ Garden path ]</div>
+    <div class="campus-small img-ph">[ Herb garden ]</div>
+  </div>
+  <div class="grid-4">
+    <div class="grid-item img-ph">[ New building ]</div>
+    <div class="grid-item img-ph">[ Outdoor space ]</div>
+    <div class="grid-item img-ph">[ Reception area ]</div>
+    <div class="grid-item img-ph">[ Campus view ]</div>
+  </div>
+</section>
+
+<section class="gallery-section" data-category="rooms">
+  <h2 class="gallery-section-title">Treatment rooms</h2>
+  <div class="grid-4">
+    <!-- TO DEVELOPER: Replace with <img src="images/gallery/shirodhara.jpg" loading="lazy"> in each cell -->
+    <div class="grid-item img-ph"><span class="grid-label">Shirodhara room</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Postnatal care room</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Panchakarma room</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Inpatient room</span></div>
+  </div>
+</section>
+
+<section class="gallery-section" data-category="food">
+  <h2 class="gallery-section-title">Food &amp; sattvic kitchen</h2>
+  <div class="grid-3">
+    <div class="grid-3-item img-ph"><span class="grid-label">Ayurvedic meal spread</span></div>
+    <div class="grid-3-item img-ph"><span class="grid-label">Kitchen preparation</span></div>
+    <div class="grid-3-item img-ph"><span class="grid-label">In-house medicine prep.</span></div>
+  </div>
+</section>
+
+<section class="gallery-section" data-category="patients">
+  <h2 class="gallery-section-title">Patient experiences <span style="font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--text-mid);letter-spacing:0.1em;">(shared with consent)</span></h2>
+  <div class="grid-4">
+    <div class="grid-item img-ph"><span class="grid-label">Patient photo</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Patient photo</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Patient photo</span></div>
+    <div class="grid-item img-ph"><span class="grid-label">Patient photo</span></div>
+  </div>
+  <p class="lazy-note">All images load progressively on scroll to prevent buffer</p>
+</section>
+
+<div class="gallery-cta-outer" style="padding: 0 40px 80px; max-width: 1200px; margin: 0 auto;">
+  <div class="gallery-cta">
+    <p class="gallery-cta-text">Like what you see?<br>Begin your healing journey.</p>
+    <button class="btn-primary" style="font-size:14px;padding:16px 36px;" onclick="openModal()">Talk with us</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-col-label">Find us</p>
+      <p class="footer-address">Manganam, Kottayam<br>Kerala, India &mdash; 686018</p>
+      <a href="tel:+919048455552" class="footer-link">+91 90484 55552</a>
+      <a href="tel:+917306079847" class="footer-link">+91 73060 79847</a>
+      <a href="mailto:ayurvedahospitalsanthimandiram@gmail.com" class="footer-link">ayurvedahospitalsanthimandiram@gmail.com</a>
+      <span class="footer-hours">Mon &ndash; Sun &middot; 9:00 AM &ndash; 6:00 PM</span>
+    </div>
+    <div>
+      <p class="footer-col-label">Explore</p>
+      <ul class="footer-nav">
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="index.html#doctors">Doctors</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-label">Connect</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Instagram">In</a>
+        <a href="#" class="social-icon" aria-label="Facebook">Fb</a>
+        <a href="#" class="social-icon" aria-label="WhatsApp">Wh</a>
+        <a href="#" class="social-icon" aria-label="YouTube">Yt</a>
+      </div>
+      <div class="footer-cert">
+        <div class="cert-icon">GL</div>
+        <span class="cert-text">Green Leaf Certified Hospital</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 Santhimandiram Ayurvedic Hospital. All rights reserved.</p>
+    <p class="footer-copy">Manganam, Kottayam, Kerala</p>
+  </div>
+</footer>
+
+<div class="overlay" id="bookModal" onclick="closeIfOverlay(event,'bookModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookModal')">&times;</button>
+    <h2 class="modal-title">Get in touch</h2>
+    <p class="modal-sub">Choose how you'd like to reach us.</p>
+    <div class="modal-grid">
+      <div class="modal-option"><div class="opt-icon">💬</div><div class="opt-label">Quick response</div><div class="opt-title">Chat on WhatsApp</div><p class="opt-desc">Reach us directly on WhatsApp — we respond promptly and can answer any questions before your visit.</p><button class="btn-wa" onclick="window.open('https://wa.me/+917306079847','_blank')">Message on WhatsApp</button></div>
+      <div class="modal-option"><div class="opt-icon">✉️</div><div class="opt-label">Detailed enquiry</div><div class="opt-title">Send us a message</div><p class="opt-desc">Share your details and we'll get back to you within 24 hours to help plan your visit.</p><button class="btn-nri" onclick="switchToEnquiry()">Send a message</button></div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="enquiryModal" onclick="closeIfOverlay(event,'enquiryModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('enquiryModal')">&times;</button>
+    <h2 class="modal-title">Send us a message</h2>
+    <p class="modal-sub">Send us your details and we'll help plan your visit.</p>
+    <form class="enquiry-form" action="https://formsubmit.co/ajax/dwish543@gmail.com" method="POST" onsubmit="submitForm(event)">
+      <input type="hidden" name="_subject" value="New enquiry — Santhimandiram website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full name</label><input type="text" name="Name" class="form-input" placeholder="Your name" required></div>
+        <div class="form-group"><label class="form-label">Phone number</label><input type="tel" name="Phone" class="form-input" placeholder="+91 90000 00000" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" name="Email" class="form-input" placeholder="your@email.com" required></div>
+        <div class="form-group"><label class="form-label">Preferred time</label><input type="text" name="Preferred time" class="form-input" placeholder="e.g. Weekday mornings"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Treatment interest</label><input type="text" name="Treatment interest" class="form-input" placeholder="e.g. Panchakarma, Postnatal care..."></div>
+      <div class="form-group"><label class="form-label">Any comments</label><textarea name="Comments" class="form-input" rows="3" placeholder="Anything you'd like us to know..."></textarea></div>
+      <button type="submit" class="btn-submit">Send enquiry</button>
+      <p class="form-status"></p>
+    </form>
+  </div>
+</div>
+<script>
+  function openModal(){ document.getElementById('bookModal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+  function closeIfOverlay(e,id){ if(e.target===document.getElementById(id)) closeModal(id); }
+  function switchToEnquiry(){ closeModal('bookModal'); setTimeout(()=>{ document.getElementById('enquiryModal').classList.add('open'); document.body.style.overflow='hidden'; },200); }
+  async function submitForm(e){
+    e.preventDefault();
+    const form=e.target, btn=form.querySelector('.btn-submit'), status=form.querySelector('.form-status'), original=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending…';
+    if(status){ status.textContent=''; status.className='form-status'; }
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      if(!res.ok) throw new Error('fail');
+      btn.textContent='Enquiry sent ✓'; btn.style.background='#1e8e3e'; form.reset();
+      if(status){ status.textContent="Thank you — we'll be in touch within 24 hours."; status.className='form-status success'; }
+      setTimeout(()=>{ closeModal('enquiryModal'); btn.disabled=false; btn.textContent=original; btn.style.background=''; if(status){status.textContent='';status.className='form-status';} },2200);
+    }catch(err){
+      btn.disabled=false; btn.textContent=original;
+      if(status){ status.textContent='Something went wrong — please call us or message on WhatsApp.'; status.className='form-status error'; }
+    }
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal('bookModal'); closeModal('enquiryModal'); }});
+  function toggleNav(){ document.querySelector('.navbar-nav').classList.toggle('open'); }
+  document.querySelectorAll('.navbar-nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navbar-nav').classList.remove('open')));
+  function setFilter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('[data-category]').forEach(s => {
+      s.style.display = (cat === 'all' || s.dataset.category === cat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
